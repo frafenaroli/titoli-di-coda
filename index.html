@@ -49,7 +49,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
 .seg button:first-child{border-inline-start:0}
 #chips{width:100%;flex-wrap:nowrap}
 #chips button{flex:1 1 0;min-width:0;padding:0}
-.seg button:hover{background:var(--rule)}
+@media (hover:hover){.seg button:hover{background:var(--rule)}}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .hint{font-size:16px;font-weight:600;color:var(--red);margin-top:8px;font-variant-numeric:tabular-nums}
 .introw{display:flex;align-items:flex-end;gap:16px 32px;flex-wrap:wrap}
@@ -61,7 +61,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .step{display:flex;align-items:center;border-bottom:2px solid var(--ink)}
 .step button{flex:none;width:44px;height:44px;border:0;border-radius:4px;background:transparent;color:var(--ink);font:600 26px/1 Barlow,sans-serif;cursor:pointer}
-.step button:hover{background:var(--rule)}
+@media (hover:hover){.step button:hover{background:var(--rule)}}
 .step:has(:disabled){opacity:.35;border-bottom-style:dashed}
 .tear{border-top:2px dashed var(--rule);margin:0 12px;position:relative}
 .tear::before,.tear::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--fold)}
@@ -86,7 +86,7 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 .share summary:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #sharetxt{margin:6px 0 14px;font-size:16px;font-weight:500;user-select:all}
 #copy{display:block;margin:0 0 14px auto;font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
-#copy:hover{background:var(--rule)}
+@media (hover:hover){#copy:hover{background:var(--rule)}}
 /* Telefono: tutto in una schermata */
 @media (max-width:600px){
 main{padding:max(32px,calc(env(safe-area-inset-top) + 20px)) 12px max(14px,env(safe-area-inset-bottom))}
@@ -168,7 +168,7 @@ function calc(){
   for(const b of document.querySelectorAll('#chips button'))b.setAttribute('aria-pressed',+b.dataset.m===a);
   for(const b of document.querySelectorAll('#int button'))b.setAttribute('aria-pressed',+b.dataset.v===+hasInt);
   intm.disabled=!hasInt;for(const b of document.querySelectorAll('[data-for=intm] button'))b.disabled=!hasInt;$('li').hidden=!hasInt;
-  $('durh').textContent=d?'= '+hm(d):'';
+  $('durh').textContent=d?'= '+(d<60?d+' min':Math.floor(d/60)+'h'+(d%60?p2(d%60):'')):'';
   if(isNaN(h)||!d){$('start').textContent=$('end').textContent='--:--';$('note').textContent='';$('sharetxt').textContent='';return}
   const s=h*60+m,st=s+a,half=Math.round(d/2),en=st+d+im,tot=a+d+im;
   $('start').textContent=fmt(st);$('end').textContent=fmt(en);
