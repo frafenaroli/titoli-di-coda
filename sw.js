@@ -3,7 +3,7 @@
  * offline l'app funziona lo stesso.
  * Cambiare VERSION quando si modificano i file del sito.
  */
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = `titoli-di-coda-${VERSION}`;
 
 const FILES = [

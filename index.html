@@ -177,7 +177,7 @@ function calc(){
   $('adsbar').style.width=w(a);$('f1').style.width=w(hasInt?half:d);$('brk').style.width=w(im);$('f2').style.width=w(hasInt?d-half:0);
   $('brk').hidden=$('f2').hidden=!hasInt;$('adsbar').hidden=!a;
   $('note').textContent=`= ${hc(tot)}`+(en>=1440?', oltre mezzanotte':'');
-  $('sharetxt').textContent=(a?`Lo spettacolo è alle ${fmt(s)}, il film inizia davvero alle ${fmt(st)} dopo ${a} minuti di pubblicità`:`Il film inizia alle ${fmt(st)}`)+(hasInt&&im?`, c'è un intervallo di ${im} minuti alle ${fmt(st+half)}`:'')+` e finisce alle ${fmt(en)}`+(en>=1440?', dopo mezzanotte':'')+'.';
+  $('sharetxt').textContent=(a?`Lo spettacolo è alle ${fmt(s)}, ma il film inizia alle ${fmt(st)} dopo ${a} minuti di pubblicità.`:`Il film inizia alle ${fmt(st)}.`)+(hasInt&&im?` È previsto un intervallo di ${im} minuti intorno alle ${fmt(st+half)}.`:'')+` Il film finirà intorno alle ${fmt(en)}`+(en>=1440?', dopo mezzanotte':'')+'.';
   try{localStorage.setItem('film-calc',JSON.stringify({s:show.value,d:dur.value,a:pre.value,i:hasInt,im:intm.value}))}catch(e){}
 }
 try{const v=JSON.parse(localStorage.getItem('film-calc'));if(v){show.value=v.s;dur.value=v.d;pre.value=v.a;hasInt=!!v.i;if(v.im)intm.value=v.im}}catch(e){}
