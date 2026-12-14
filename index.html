@@ -161,6 +161,7 @@ $('chips').innerHTML=presets.map(m=>`<button type="button" data-m="${m}">${m}</b
 const p2=n=>String(n).padStart(2,'0');
 const fmt=t=>{const d=((t%1440)+1440)%1440;return p2(Math.floor(d/60))+':'+p2(d%60)};
 const hm=m=>{const h=Math.floor(m/60),r=m%60;return h?(r?`${h} h ${r} min`:`${h} h`):`${r} min`};
+const hc=m=>m<60?m+' min':Math.floor(m/60)+'h'+(m%60?p2(m%60):'');
 function calc(){
   const [h,m]=(show.value||'').split(':').map(Number);
   const d=Math.max(0,parseInt(dur.value)||0),a=Math.max(0,parseInt(pre.value)||0);
@@ -168,7 +169,7 @@ function calc(){
   for(const b of document.querySelectorAll('#chips button'))b.setAttribute('aria-pressed',+b.dataset.m===a);
   for(const b of document.querySelectorAll('#int button'))b.setAttribute('aria-pressed',+b.dataset.v===+hasInt);
   intm.disabled=!hasInt;for(const b of document.querySelectorAll('[data-for=intm] button'))b.disabled=!hasInt;$('li').hidden=!hasInt;
-  $('durh').textContent=d?'= '+(d<60?d+' min':Math.floor(d/60)+'h'+(d%60?p2(d%60):'')):'';
+  $('durh').textContent=d?'= '+hc(d):'';
   if(isNaN(h)||!d){$('start').textContent=$('end').textContent='--:--';$('note').textContent='';$('sharetxt').textContent='';return}
   const s=h*60+m,st=s+a,half=Math.round(d/2),en=st+d+im,tot=a+d+im;
   $('start').textContent=fmt(st);$('end').textContent=fmt(en);
@@ -176,7 +177,7 @@ function calc(){
   const w=x=>(x/tot*100)+'%';
   $('adsbar').style.width=w(a);$('f1').style.width=w(hasInt?half:d);$('brk').style.width=w(im);$('f2').style.width=w(hasInt?d-half:0);
   $('brk').hidden=$('f2').hidden=!hasInt;$('adsbar').hidden=!a;
-  $('note').textContent=`= ${hm(tot)}`+(en>=1440?', oltre mezzanotte':'');
+  $('note').textContent=`= ${hc(tot)}`+(en>=1440?', oltre mezzanotte':'');
   $('sharetxt').textContent=(a?`Lo spettacolo è alle ${fmt(s)}, il film inizia davvero alle ${fmt(st)} dopo ${a} minuti di pubblicità`:`Il film inizia alle ${fmt(st)}`)+(hasInt&&im?`, c'è un intervallo di ${im} minuti alle ${fmt(st+half)}`:'')+` e finisce alle ${fmt(en)}`+(en>=1440?', dopo mezzanotte':'')+'.';
   try{localStorage.setItem('film-calc',JSON.stringify({s:show.value,d:dur.value,a:pre.value,i:hasInt,im:intm.value}))}catch(e){}
 }
