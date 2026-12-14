@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <pattern id="folds" width="70" height="512" patternUnits="userSpaceOnUse">
+      <rect width="70" height="512" fill="#6e0d1b"/>
+      <rect width="6" height="512" fill="#560916"/>
+      <rect x="34" width="36" height="512" fill="#610b18"/>
+    </pattern>
+    <mask id="stub">
+      <rect width="512" height="512" fill="#fff"/>
+      <circle cx="96" cy="300" r="22" fill="#000"/>
+      <circle cx="416" cy="300" r="22" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="url(#folds)"/>
+  <g mask="url(#stub)">
+    <rect x="96" y="148" width="320" height="216" rx="12" fill="#f3ece0"/>
+  </g>
+  <line x1="126" y1="300" x2="386" y2="300" stroke="#d8ccbb" stroke-width="6" stroke-dasharray="14 10"/>
+  <rect x="136" y="200" width="44" height="40" fill="#d2a650"/>
+  <rect x="186" y="200" width="88" height="40" fill="#a3132b"/>
+  <rect x="280" y="200" width="18" height="40" fill="#6f5f58"/>
+  <rect x="304" y="200" width="72" height="40" fill="#a3132b"/>
+  <rect x="136" y="322" width="120" height="14" rx="3" fill="#1c0d10"/>
+</svg>
