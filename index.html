@@ -41,10 +41,12 @@ input{width:100%;font:600 20px Barlow,sans-serif;padding:8px 12px;border:0;borde
 input[type=time]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
 input::-webkit-date-and-time-value{text-align:left}
 input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.row input,.row .step{height:48px}
+.row .step input{height:auto}
 .lab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px;margin-bottom:8px}
 .lab label{margin-bottom:0}
-.lab .hint{margin-top:0}
+.lab .hint{margin-top:0;line-height:1.2}
 .seg{display:flex;flex-wrap:wrap;margin-top:12px;border:2px solid var(--ink);border-radius:4px;width:max-content;max-width:100%}
 .seg button{font:600 15px Barlow,sans-serif;min-height:44px;min-width:48px;padding:0 12px;border:0;border-inline-start:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .seg button:first-child{border-inline-start:0}
@@ -114,7 +116,7 @@ input[type=time]{padding-left:0}
     <form id="f">
       <div class="row">
         <div>
-          <label for="show">Ora inizio</label>
+          <div class="lab"><label for="show">Ora inizio</label></div>
           <input id="show" type="time" value="21:00" required>
         </div>
         <div>
