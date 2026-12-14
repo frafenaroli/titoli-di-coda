@@ -42,8 +42,11 @@ input[type=time]{-webkit-appearance:none;appearance:none;display:block;text-alig
 input::-webkit-date-and-time-value{text-align:left}
 input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-.row input,.row .step{height:48px}
-.row .step input{height:auto}
+.row .step{height:48px}
+.row .step input{height:auto;min-height:0;line-height:1.2;padding:0}
+.step.tfield input{text-align:left;display:block;-webkit-appearance:none;appearance:none}
+.tfield input::-webkit-date-and-time-value{text-align:left;margin:0;line-height:1.2}
+.tfield input::-webkit-datetime-edit{padding:0}
 .lab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px;margin-bottom:8px}
 .lab label{margin-bottom:0}
 .lab .hint{margin-top:0;line-height:1.2}
@@ -117,7 +120,7 @@ input[type=time]{padding-left:0}
       <div class="row">
         <div>
           <div class="lab"><label for="show">Ora inizio</label></div>
-          <input id="show" type="time" value="21:00" required>
+          <div class="step tfield"><input id="show" type="time" value="21:00" required></div>
         </div>
         <div>
           <div class="lab"><label for="dur">Durata (min)</label><span class="hint" id="durh"></span></div>
